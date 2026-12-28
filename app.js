@@ -1,5 +1,6 @@
 const express = require("express");
 const weatherRoutes = require("./routes/weatherRoutes")
+const errorMiddleware = require("./middlewares/errorMiddleware");
 
 const app = express();
 
@@ -13,5 +14,7 @@ app.get("/", (req, res) => {
 })
 
 app.use("/api/weather", weatherRoutes);
+
+app.use(errorMiddleware);
 
 module.exports = app;
